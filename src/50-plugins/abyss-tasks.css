@@ -757,6 +757,10 @@ body.theme-dark
   }
 }
 
+.theme-dark .abyss-quick-capture {
+  --shadow-l: none;
+}
+
 .theme-dark :is(.abyss-popover, .abyss-view-state-popover) {
   background: var(--b16-surface-1);
   border-color: var(--b16-border-strong);
