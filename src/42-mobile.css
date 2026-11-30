@@ -36,8 +36,9 @@
 .is-mobile.theme-dark .mobile-navbar {
   inset-inline: 0;
   bottom: 0;
-  width: 100%;
-  max-width: none;
+  /* Navbar Composer caps the floating bar to leave side margins. The
+     full-width theme bar needs a minimum to keep that cap from shortening it. */
+  min-width: 100%;
   margin: 0;
   padding: 0 8px var(--safe-area-inset-bottom);
   background-color: var(--b16-surface-2);
