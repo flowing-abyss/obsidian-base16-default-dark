@@ -761,6 +761,15 @@ body.theme-dark
   --shadow-l: none;
 }
 
+/* Command results reuse the list card, but only individual fields handle clicks. */
+.theme-dark .abyss-command-tree .abyss-task-card {
+  cursor: default;
+
+  &:hover {
+    background-color: transparent;
+  }
+}
+
 .theme-dark :is(.abyss-popover, .abyss-view-state-popover) {
   background: var(--b16-surface-1);
   border-color: var(--b16-border-strong);
