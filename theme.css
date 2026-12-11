@@ -6095,6 +6095,86 @@ body.theme-dark
   outline-offset: -2px;
 }
 
+/* Rules uses document headings for form labels and preview sections. */
+.theme-dark :is(.abyss-rule-name, .abyss-rule-description),
+.theme-dark :is(.abyss-rule-heading, .abyss-rule-lane) h3,
+.theme-dark .abyss-rule-dry-run h4 {
+  font-family: var(--font-interface);
+}
+
+.theme-dark :is(.abyss-rule-heading, .abyss-rule-lane) h3,
+.theme-dark .abyss-rule-dry-run h4 {
+  font-size: var(--b16-font-ui-m);
+  font-weight: var(--font-semibold);
+  color: var(--b16-text-muted);
+}
+
+.theme-dark .abyss-rule-dry-run h4 {
+  margin-block: var(--size-4-3) var(--size-4-1);
+}
+
+.theme-dark .abyss-rule-row:hover {
+  background: var(--b16-surface-1);
+}
+
+.theme-dark .abyss-rule-row.is-selected {
+  background: var(--b16-surface-2);
+}
+
+.theme-dark .abyss-rule-title {
+  font-weight: var(--font-semibold);
+}
+
+/* The generic button background clears Obsidian's dropdown image.
+   Place the disclosure in the space already reserved by .dropdown. */
+.theme-dark button.abyss-rule-choice {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 1em;
+    width: 0.4em;
+    height: 0.4em;
+    border: solid var(--b16-text-muted);
+    border-width: 0 1px 1px 0;
+    transform: translateY(-25%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  &[aria-expanded='true'] {
+    background: var(--b16-surface-2);
+    border-color: var(--b16-border-strong);
+  }
+}
+
+/* Dry-run results link to the source task, like names in project views. */
+body.theme-dark .abyss-rule-dry-run button.abyss-statistics-evidence-action {
+  border: 0;
+  background: transparent;
+
+  &:hover {
+    color: var(--b16-accent-link);
+  }
+}
+
+.theme-dark .abyss-rule-composer {
+  border: 1px solid var(--b16-border-normal);
+  border-radius: var(--b16-radius-control);
+  background: var(--b16-surface-0);
+  box-shadow: none;
+
+  &:focus-within {
+    border-color: var(--b16-accent-link);
+  }
+}
+
+/* Toolbar button states override the plugin's warning foreground. Keep the
+   warning glyph consistent with the inline issue buttons in the form. */
+.theme-dark .abyss-center-controls .abyss-rule-issue-button svg {
+  color: var(--text-warning, var(--b16-status-warn));
+}
+
 /* ===== 50-plugins/bases.css ===== */
 
 /* BASES */
