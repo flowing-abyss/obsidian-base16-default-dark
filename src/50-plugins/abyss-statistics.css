@@ -62,8 +62,11 @@ body.theme-dark .abyss-statistics button.abyss-compact-pane-button {
   margin-inline-start: auto;
 }
 
-/* Period and project status are the same kind of filter. */
-.theme-dark :is(.abyss-statistics-controls, .abyss-statistics-actions) select.dropdown {
+/* Period, project status and the native Rules group picker share a frame.
+   The plugin fills labeled toolbar selects and sets an 8px radius on
+   phones. Set only the background color to keep the native arrow. */
+.theme-dark :is(.abyss-statistics-controls, .abyss-statistics-actions) select.dropdown,
+.is-phone.theme-dark .abyss-center-controls select[aria-label] {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   background-color: transparent;

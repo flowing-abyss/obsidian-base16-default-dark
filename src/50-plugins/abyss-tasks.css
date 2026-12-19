@@ -143,12 +143,16 @@ body.theme-dark .abyss-panel-view button.abyss-view-state-btn--active {
 }
 
 /* Sort/group and compact pane toggles share the search field's frame.
-   The panel + controls scope beats the plugin's phone-only filled-button
-   rule (body.is-phone .abyss-panel-view :is(...), 0,3,2). */
+   Rules mounts preview/back and Analysis mounts clear selection directly
+   in their headers, outside .abyss-center-controls. Both scopes beat the
+   plugin's phone fill (body.is-phone .abyss-panel-view :is(...), 0,3,2). */
 body.theme-dark
   .abyss-panel-view
   .abyss-center-controls
-  button:is(.abyss-view-state-btn, .abyss-compact-pane-button) {
+  button:is(.abyss-view-state-btn, .abyss-compact-pane-button),
+body.is-phone.theme-dark
+  :is(.abyss-center-header, .abyss-statistics-evidence-header)
+  > button:is(.abyss-view-state-btn, .abyss-compact-pane-button) {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   box-shadow: none;
@@ -526,7 +530,7 @@ body.theme-dark
   background: var(--b16-surface-2);
 }
 
-/* Tasks and projects share ViewModeSwitcher and its abyss-view-* classes.
+/* Tasks, projects and Rules share ViewModeSwitcher and its abyss-view-* classes.
    Joined controls fill the plugin's toolbar size (30px desktop, 36px phone).
    Removing the tray padding also requires restoring the buttons' height:
    the plugin otherwise subtracts 4px from each cell. */
@@ -548,12 +552,13 @@ body.theme-dark
   border-inline-end-width: 0;
   border-radius: 0;
 
-  &:first-child {
+  /* Rules inserts screen-reader labels alongside the buttons. */
+  &:first-of-type {
     border-start-start-radius: var(--b16-radius-control);
     border-end-start-radius: var(--b16-radius-control);
   }
 
-  &:last-child {
+  &:last-of-type {
     border-start-end-radius: var(--b16-radius-control);
     border-end-end-radius: var(--b16-radius-control);
     border-inline-end-width: 1px;
@@ -669,10 +674,10 @@ body.theme-dark
   }
 }
 
-/* The plugin's phone search rule paints border color as a surface and
-   hardcodes an 8px radius; Obsidian leaves only a bottom border. Restore
-   the desktop field's full frame without changing the shared height. */
-body.theme-dark .abyss-panel-view .abyss-center-controls input.abyss-center-search {
+/* Phone search uses an 8px filled surface. Obsidian also leaves rule
+   values with only a bottom border. Keep the full frame at native height. */
+body.theme-dark .abyss-panel-view .abyss-center-controls input.abyss-center-search,
+.is-phone.theme-dark .abyss-rule-clauses :is(input, textarea)[data-rule-control] {
   border: 1px solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   background: var(--b16-surface-0);
