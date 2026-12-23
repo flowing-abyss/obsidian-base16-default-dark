@@ -131,37 +131,33 @@
     height: 14px;
   }
 
-  /* The plugin gives leaves a hidden chevron too. Only the following
-     child container distinguishes a branch, even when it is collapsed. */
-  & .sr-tree-item-row:has(+ .tree-item-children:not(:empty)) {
-    & .tree-item-inner {
-      color: var(--b16-text-normal);
-      font-weight: var(--font-semibold);
-    }
-
-    &::after {
-      content: none;
-    }
-  }
-
-  & > .sr-tree-row:not(:first-child) > .sr-tree-item-row .tree-item-inner {
-    font-size: var(--b16-font-ui-l);
-    color: var(--b16-text-strong);
-  }
-
-  /* Borrow the Markdown list's dash, open circle and small terminal dot.
-     Use the vacant chevron slot so peer labels share one text edge. */
-  & .tree-item-children .sr-tree-item-row::after {
-    --sr-marker-size: 9px;
-
+  /* Skip the aggregate, then treat every root alike. The plugin creates
+     a chevron even for leaves and has no leaf class. Only an empty sibling
+     distinguishes them from collapsed branches, which keep their children. */
+  & > .sr-tree-row:not(:first-child) .sr-tree-item-row:has(+ .tree-item-children:empty)::after {
     content: '';
+  }
+
+  /* Match Markdown's dot, dash, open circle and small terminal dot in
+     the vacant chevron slot. Only the leaves above generate a marker. */
+  & .sr-tree-item-row::after {
+    --sr-marker-size: 7px;
+
     position: absolute;
     inset-inline-start: calc(var(--size-4-3) - var(--sr-marker-size) / 2);
     pointer-events: none;
     box-sizing: border-box;
     width: var(--sr-marker-size);
-    height: 2px;
+    height: var(--sr-marker-size);
+    border-radius: 50%;
     background-color: var(--b16-list-marker);
+  }
+
+  & .tree-item-children .sr-tree-item-row::after {
+    --sr-marker-size: 9px;
+
+    height: 2px;
+    border-radius: 0;
   }
 
   & :where(.tree-item-children) .tree-item-children .sr-tree-item-row::after {
