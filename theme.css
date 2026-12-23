@@ -8625,6 +8625,14 @@ body .another-quick-switcher__status__count-input {
   & > .modal-header-button {
     display: none;
   }
+
+  & .sr-deck-list-header {
+    padding-block: var(--size-4-1);
+  }
+
+  & .sr-header-row {
+    padding-top: var(--size-4-2);
+  }
 }
 
 .theme-dark :is(.sr-deck-list-header, .sr-card-toolbar) {
