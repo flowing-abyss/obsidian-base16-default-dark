@@ -8678,13 +8678,17 @@ body .another-quick-switcher__status__count-input {
 }
 
 .theme-dark .sr-deck-container .sr-scroll-wrapper .sr-content {
-  padding: 0 clamp(4px, 2cqi, 12px) var(--size-4-3);
+  padding: 0 clamp(4px, 4cqi - 10px, 12px) var(--size-4-3);
 }
 
+/* Preserve the marker column when the deck name and counts compete for space. */
 @container sr-view (width < 400px) {
-  .theme-dark .sr-deck-container {
-    --nav-item-children-margin-start: var(--size-4-1);
-    --nav-item-children-padding-start: var(--size-2-1);
+  .theme-dark .sr-deck-container .sr-tree-item-row {
+    padding-inline-end: var(--size-4-1);
+  }
+
+  .theme-dark .sr-deck-container .sr-tree-stats-container {
+    gap: var(--size-2-1);
   }
 }
 
@@ -8725,6 +8729,74 @@ body .another-quick-switcher__status__count-input {
   color: var(--b16-text-normal);
   font-weight: var(--font-semibold);
   margin-bottom: var(--size-4-1);
+}
+
+/* Align each guide with its parent's chevron. On wide panels the next
+   marker sits under the start of the parent label (24px per level). */
+.theme-dark .sr-tree-container {
+  --nav-item-children-margin-start: var(--size-4-3);
+  --nav-item-children-padding-start: clamp(0px, 5cqi - 16px, 11px);
+  --nav-indentation-guide-color: var(--b16-border-normal);
+  --nav-collapse-icon-color: var(--b16-list-marker);
+  --nav-collapse-icon-color-collapsed: var(--b16-list-marker);
+
+  & .tree-item-children:hover {
+    border-inline-start-color: var(--b16-border-strong);
+  }
+
+  & .collapse-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* The plugin gives leaves a hidden chevron too. Only the following
+     child container distinguishes a branch, even when it is collapsed. */
+  & .sr-tree-item-row:has(+ .tree-item-children:not(:empty)) {
+    & .tree-item-inner {
+      color: var(--b16-text-normal);
+      font-weight: var(--font-semibold);
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+
+  & > .sr-tree-row:not(:first-child) > .sr-tree-item-row .tree-item-inner {
+    font-size: var(--b16-font-ui-l);
+    color: var(--b16-text-strong);
+  }
+
+  /* Borrow the Markdown list's dash, open circle and small terminal dot.
+     Use the vacant chevron slot so peer labels share one text edge. */
+  & .tree-item-children .sr-tree-item-row::after {
+    --sr-marker-size: 9px;
+
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(var(--size-4-3) - var(--sr-marker-size) / 2);
+    pointer-events: none;
+    box-sizing: border-box;
+    width: var(--sr-marker-size);
+    height: 2px;
+    background-color: var(--b16-list-marker);
+  }
+
+  & :where(.tree-item-children) .tree-item-children .sr-tree-item-row::after {
+    --sr-marker-size: 7px;
+
+    height: var(--sr-marker-size);
+    border-radius: 50%;
+    background-color: transparent;
+    border: 1.5px solid var(--b16-list-marker);
+  }
+
+  & :where(.tree-item-children .tree-item-children) .tree-item-children .sr-tree-item-row::after {
+    --sr-marker-size: 5px;
+
+    background-color: var(--b16-list-marker);
+    border: 0;
+  }
 }
 
 /* Match the plugin's .sr-deck-container .sr-tree-item-row:hover .sr-bg-*
