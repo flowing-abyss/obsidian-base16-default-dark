@@ -8641,7 +8641,7 @@ body .another-quick-switcher__status__count-input {
 }
 
 .theme-dark .sr-deck-list-header select.dropdown {
-  border: 1px solid var(--b16-border-normal);
+  border: var(--border-width) solid var(--b16-border-normal);
   border-radius: var(--b16-radius-control);
   background-color: transparent;
   box-shadow: none;
@@ -8653,8 +8653,8 @@ body .another-quick-switcher__status__count-input {
 }
 
 .theme-dark .sr-view :is(.sr-button, .dropdown):focus-visible {
-  outline: 2px solid var(--b16-accent-link);
-  outline-offset: -2px;
+  outline: var(--size-2-1) solid var(--b16-accent-link);
+  outline-offset: calc(-1 * var(--size-2-1));
 }
 
 /* Keep the plugin's four colour families on the column labels and review
@@ -8678,7 +8678,7 @@ body .another-quick-switcher__status__count-input {
 }
 
 .theme-dark .sr-deck-container .sr-scroll-wrapper .sr-content {
-  padding: 0 clamp(4px, 4cqi - 10px, 12px) var(--size-4-3);
+  padding: 0 clamp(var(--size-4-1), 4cqi - var(--size-4-3), var(--size-4-3)) var(--size-4-3);
 }
 
 /* Preserve the marker column when the deck name and counts compete for space. */
@@ -8699,7 +8699,7 @@ body .another-quick-switcher__status__count-input {
   background-color: var(--b16-surface-0);
 
   & .sr-tree-item-row {
-    border-bottom: 1px solid var(--b16-border-normal);
+    border-bottom: var(--border-width) solid var(--b16-border-normal);
   }
 
   & :is(.sr-tree-row-text, .sr-tree-stats-count) {
@@ -8734,8 +8734,13 @@ body .another-quick-switcher__status__count-input {
 /* Align each guide with its parent's chevron. On wide panels the next
    marker sits under the start of the parent label (24px per level). */
 .theme-dark .sr-tree-container {
+  --sr-dot-size: calc(var(--icon-xs) / 2);
   --nav-item-children-margin-start: var(--size-4-3);
-  --nav-item-children-padding-start: clamp(0px, 5cqi - 16px, 11px);
+  --nav-item-children-padding-start: clamp(
+    0px,
+    5cqi - var(--size-4-4),
+    var(--nav-item-children-margin-start) - var(--nav-indentation-guide-width)
+  );
   --nav-indentation-guide-color: var(--b16-border-normal);
   --nav-collapse-icon-color: var(--b16-list-marker);
   --nav-collapse-icon-color-collapsed: var(--b16-list-marker);
@@ -8744,51 +8749,58 @@ body .another-quick-switcher__status__count-input {
     border-inline-start-color: var(--b16-border-strong);
   }
 
+  /* Paint the marker first. The plugin hides the chevron on leaves, so
+     only branches cover the marker with their native disclosure control.
+     Keep the row colour opaque and apply icon opacity to the SVG alone. */
+  & .sr-tree-item-row {
+    background-color: var(--b16-surface-0);
+  }
+
+  & .collapse-icon {
+    background-color: inherit;
+    opacity: 1;
+  }
+
   & .collapse-icon svg {
-    width: 14px;
-    height: 14px;
+    width: var(--icon-xs);
+    height: var(--icon-xs);
+    opacity: var(--icon-opacity);
   }
 
-  /* Skip the aggregate, then treat every root alike. The plugin creates
-     a chevron even for leaves and has no leaf class. Only an empty sibling
-     distinguishes them from collapsed branches, which keep their children. */
-  & > .sr-tree-row:not(:first-child) .sr-tree-item-row:has(+ .tree-item-children:empty)::after {
+  /* Skip the aggregate. Use the same marker geometry as Markdown lists.
+     Obsidian supplies a zero-width space in .tree-item-self::before. */
+  & > :where(.sr-tree-row:not(:first-child)) .sr-tree-item-row::before {
+    --sr-marker-size: var(--sr-dot-size);
+
     content: '';
-  }
-
-  /* Match Markdown's dot, dash, open circle and small terminal dot in
-     the vacant chevron slot. Only the leaves above generate a marker. */
-  & .sr-tree-item-row::after {
-    --sr-marker-size: 7px;
-
     position: absolute;
     inset-inline-start: calc(var(--size-4-3) - var(--sr-marker-size) / 2);
     pointer-events: none;
     box-sizing: border-box;
     width: var(--sr-marker-size);
     height: var(--sr-marker-size);
-    border-radius: 50%;
+    border-radius: var(--list-bullet-radius);
     background-color: var(--b16-list-marker);
   }
 
-  & .tree-item-children .sr-tree-item-row::after {
-    --sr-marker-size: 9px;
+  & .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: calc(var(--sr-dot-size) + var(--size-2-1));
 
-    height: 2px;
+    height: var(--size-2-1);
     border-radius: 0;
   }
 
-  & :where(.tree-item-children) .tree-item-children .sr-tree-item-row::after {
-    --sr-marker-size: 7px;
+  & :where(.tree-item-children) .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: var(--sr-dot-size);
 
     height: var(--sr-marker-size);
-    border-radius: 50%;
+    border-radius: var(--list-bullet-radius);
     background-color: transparent;
-    border: 1.5px solid var(--b16-list-marker);
+    border: var(--b16-fold-marker-stroke) solid var(--b16-list-marker);
   }
 
-  & :where(.tree-item-children .tree-item-children) .tree-item-children .sr-tree-item-row::after {
-    --sr-marker-size: 5px;
+  & :where(.tree-item-children .tree-item-children) .tree-item-children .sr-tree-item-row::before {
+    --sr-marker-size: calc(var(--sr-dot-size) - var(--size-2-1));
 
     background-color: var(--b16-list-marker);
     border: 0;
@@ -8798,7 +8810,7 @@ body .another-quick-switcher__status__count-input {
 /* Match the plugin's .sr-deck-container .sr-tree-item-row:hover .sr-bg-*
    specificity so hovering a deck never brings the filled badges back. */
 .theme-dark .sr-deck-container .sr-tree-item-row .sr-tree-stats-count {
-  min-width: clamp(36px, 8cqi, 60px);
+  min-width: clamp(var(--size-4-9), 8cqi, var(--size-4-16));
   padding: 0;
   font-variant-numeric: tabular-nums;
   /* The plugin forces .sr-bg-* backgrounds in both pointer states. */
@@ -8835,7 +8847,7 @@ body .another-quick-switcher__status__count-input {
 }
 
 .theme-dark .sr-card-container {
-  --internal-side-padding: clamp(8px, 3cqi, 24px);
+  --internal-side-padding: clamp(var(--size-4-2), 3cqi, var(--size-4-6));
 
   & .sr-scroll-wrapper .sr-content {
     padding-top: var(--internal-side-padding);

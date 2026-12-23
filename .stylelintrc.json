@@ -3,7 +3,7 @@
   "plugins": ["stylelint-declaration-block-no-ignored-properties"],
   "overrides": [
     {
-      "files": ["src/50-plugins/abyss-tasks.css"],
+      "files": ["src/50-plugins/abyss-tasks.css", "src/50-plugins/spaced-repetition.css"],
       "rules": {
         "selector-pseudo-class-disallowed-list": ["has"]
       }
