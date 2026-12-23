@@ -1,0 +1,173 @@
+/* Spaced Repetition 1.15.4 supplies its own labelled close button in both
+   toolbars. Its stylesheet hides Obsidian's old .modal-close-button, but
+   the current modal puts a .modal-header-button directly under .sr-view. */
+.theme-dark .modal.sr-view {
+  --modal-radius: var(--b16-radius-m);
+
+  & > .modal-header-button {
+    display: none;
+  }
+}
+
+.theme-dark :is(.sr-deck-list-header, .sr-card-toolbar) {
+  background-color: var(--b16-surface-1);
+  padding-inline: var(--size-4-3);
+}
+
+.theme-dark .sr-deck-list-header select.dropdown {
+  border: 1px solid var(--b16-border-normal);
+  border-radius: var(--b16-radius-control);
+  background-color: transparent;
+  box-shadow: none;
+
+  &:hover {
+    border-color: var(--b16-border-strong);
+    background-color: var(--b16-surface-2);
+  }
+}
+
+.theme-dark .sr-view :is(.sr-button, .dropdown):focus-visible {
+  outline: 2px solid var(--b16-accent-link);
+  outline-offset: -2px;
+}
+
+/* Keep the plugin's four colour families on the column labels and review
+   actions. The numbers are data, so only the row gets pointer feedback. */
+.theme-dark :is(.sr-header-row, .sr-response) {
+  & :is(.sr-fg-green, .sr-bg-green) {
+    --sr-ink: var(--b16-status-ok);
+  }
+
+  & :is(.sr-fg-blue, .sr-bg-blue) {
+    --sr-ink: var(--b16-accent-link);
+  }
+
+  & :is(.sr-fg-yellow, .sr-bg-yellow) {
+    --sr-ink: var(--b16-status-warn);
+  }
+
+  & :is(.sr-fg-red, .sr-bg-red) {
+    --sr-ink: var(--b16-status-error-text);
+  }
+}
+
+.theme-dark .sr-deck-container .sr-scroll-wrapper .sr-content {
+  padding: 0 clamp(4px, 2cqi, 12px) var(--size-4-3);
+}
+
+@container sr-view (width < 400px) {
+  .theme-dark .sr-deck-container {
+    --nav-item-children-margin-start: var(--size-4-1);
+    --nav-item-children-padding-start: var(--size-2-1);
+  }
+}
+
+.theme-dark .sr-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--b16-surface-0);
+
+  & .sr-tree-item-row {
+    border-bottom: 1px solid var(--b16-border-normal);
+  }
+
+  & :is(.sr-tree-row-text, .sr-tree-stats-count) {
+    font-size: var(--b16-font-ui-s);
+    font-weight: var(--font-semibold);
+  }
+}
+
+.theme-dark .sr-deck-container .sr-tree-item-row {
+  min-height: var(--size-4-8);
+  align-items: center;
+  border-radius: var(--b16-radius-control);
+
+  & .tree-item-inner {
+    color: inherit;
+  }
+
+  &.is-clickable:hover {
+    background-color: var(--b16-surface-2);
+    color: var(--b16-text-strong);
+  }
+}
+
+/* The plugin always renders the aggregate first, before the nested decks. */
+.theme-dark .sr-tree-container > .sr-tree-row:first-child > .sr-tree-item-row {
+  background-color: var(--b16-surface-1);
+  color: var(--b16-text-normal);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--size-4-1);
+}
+
+/* Match the plugin's .sr-deck-container .sr-tree-item-row:hover .sr-bg-*
+   specificity so hovering a deck never brings the filled badges back. */
+.theme-dark .sr-deck-container .sr-tree-item-row .sr-tree-stats-count {
+  min-width: clamp(36px, 8cqi, 60px);
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  /* The plugin forces .sr-bg-* backgrounds in both pointer states. */
+  background-color: transparent !important;
+  /* Spaced Repetition forces white counts and .sr-fg-* label colours. */
+  color: var(--sr-ink, inherit) !important;
+}
+
+.theme-dark .sr-tree-container .sr-tree-stats-count {
+  font-weight: inherit;
+}
+
+/* Review toolbar, context and answer controls. Keep the question and
+   answer at the user's reading size. */
+.theme-dark .sr-info-section {
+  min-width: 0;
+  font-size: var(--b16-font-ui-s);
+  font-weight: var(--font-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-dark .sr-deck-info {
+  min-width: 0;
+  gap: var(--size-4-2);
+  padding: 0;
+  /* The plugin applies .sr-bg-blue to both progress groups. */
+  background-color: transparent !important;
+  /* .sr-bg-blue forces white text over the blue fill. */
+  color: var(--b16-text-normal) !important;
+
+  & .sr-divider {
+    border-color: var(--b16-border-strong);
+  }
+}
+
+.theme-dark .sr-card-container {
+  --internal-side-padding: clamp(8px, 3cqi, 24px);
+
+  & .sr-scroll-wrapper .sr-content {
+    padding-top: var(--internal-side-padding);
+  }
+
+  & .sr-context {
+    color: var(--b16-text-muted);
+    font: var(--b16-font-ui-m) / var(--line-height-tight) var(--font-interface);
+    padding-bottom: var(--size-4-4);
+  }
+
+  & .sr-response {
+    gap: var(--size-4-2);
+    padding-block: var(--size-4-3);
+  }
+
+  & .sr-response-button {
+    padding-inline: var(--size-4-1);
+    /* .sr-bg-* forces a saturated fill even on .sr-response-button:hover. */
+    background-color: var(--b16-surface-1) !important;
+    /* .sr-bg-* forces white text on every review action. */
+    color: var(--sr-ink) !important;
+
+    &:hover {
+      /* Override the plugin's per-grade hover fills. */
+      background-color: var(--b16-surface-2) !important;
+    }
+  }
+}
