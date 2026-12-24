@@ -65,10 +65,11 @@
 
 /* In Live Preview a Markdown blank line is a real CodeMirror line box. Its
    inherited 1.62 line-height made it 32.4px at the reference size — almost
-   exactly the same doubled gap as Reading mode. Only plain blank rows are
-   compacted: fenced code, quotes, lists, frontmatter and other HyperMD rows
-   keep the geometry required by their own renderers. The direct br must be
-   the line's only child: editor widgets can append a br to a populated line
+   exactly the same doubled gap as Reading mode. Obsidian 1.16 marks plain
+   blank rows with HyperMD-empty-line, including the one below the inline
+   title. Older versions leave them unmarked. The new class also appears
+   inside fenced code, so keep block-specific rows out of this rule.
+   Require a lone br because editor widgets can append a br to a populated line
    (Micropatches sidenotes do this after a footnote reference), and treating
    that line as blank collapses its leading from 32.4px to 17px. The row stays
    compact while active as well: CodeMirror centres its full-height caret
@@ -77,7 +78,15 @@
    specific 20px row in 10-headings.css wins later in the cascade. */
 .theme-dark
   .markdown-source-view.mod-cm6
-  :where(.cm-line:not([class*='HyperMD']):has(> br:only-child)) {
+  :where(
+    .cm-line:not([class*='HyperMD']):has(> br:only-child),
+    .cm-line.HyperMD-empty-line:not(
+        .HyperMD-codeblock,
+        .HyperMD-frontmatter,
+        .HyperMD-list-line,
+        .HyperMD-quote
+      ):has(> br:only-child)
+  ) {
   min-height: var(--b16-flow-gap);
   line-height: var(--b16-flow-gap);
 }
