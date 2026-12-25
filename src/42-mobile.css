@@ -49,19 +49,23 @@
   -webkit-backdrop-filter: none;
 }
 
-/* The document header is another fixed navigation surface. Keep the native
-   safe-area and touch padding, but remove translucency so content never
-   shows through its controls while scrolling. */
+/* Keep the document header opaque so content never shows through its
+   controls while scrolling. */
 .is-mobile.theme-dark .view-header {
   /* Obsidian raises the sidebar button and the entire action group.
      Use its tablet switch to drop both backplates on this opaque header. */
   --raised: none;
 
-  margin: var(--safe-area-inset-top, 0) 0 0;
   padding: 0 var(--size-4-3);
   background-color: var(--b16-surface-0);
   border-bottom: 1px solid var(--b16-border-faint);
   opacity: 1;
+}
+
+/* Only phones need the inset on the fixed header. On tablets Obsidian
+   already reserves it above the tab strip on .workspace > .mod-root. */
+.is-phone.theme-dark .view-header {
+  margin-top: var(--safe-area-inset-top, 0);
 }
 
 /* Heading links and programmatic navigation must land below the fixed header,
